@@ -48,10 +48,13 @@ const Header = ({ is1d = false, src = '' }: HeaderProps): JSX.Element => {
   const { messages, msgLink, zimbraWorkflow } = useConversation();
   const { user, avatar } = useUser();
   const { currentLanguage, currentApp } = useEdificeClient();
+  const { theme } = useEdificeTheme();
+  const isCampusNumerique = theme?.themeName === 'campus-numerique';
   const hasOldHelpEnableWorkflow =
     useHasWorkflow(
       'org.entcore.portal.controllers.PortalController|oldHelpEnable',
     ) || false;
+  const helpEnabled = isCampusNumerique || hasOldHelpEnableWorkflow;
 
   const hasCarbonioPreauthWorkflow =
     useHasWorkflow(
@@ -64,7 +67,7 @@ const Header = ({ is1d = false, src = '' }: HeaderProps): JSX.Element => {
     parsedContent,
     parsedHeadline,
     error,
-  } = useHelp(hasOldHelpEnableWorkflow);
+  } = useHelp(helpEnabled);
 
   const classes = clsx('header d-print-none', {
     'no-2d': is1d,
@@ -88,8 +91,6 @@ const Header = ({ is1d = false, src = '' }: HeaderProps): JSX.Element => {
   } = useHeader({ user, avatar });
 
   const hasMessages = messages > 0;
-
-  const { theme } = useEdificeTheme();
 
   return (
     <header className={classes}>
@@ -166,7 +167,7 @@ const Header = ({ is1d = false, src = '' }: HeaderProps): JSX.Element => {
                     <IconOneProfile className="icon user" />
                   </NavLink>
                 </NavItem>
-                {currentLanguage === 'fr' && hasOldHelpEnableWorkflow ? (
+                {currentLanguage === 'fr' && helpEnabled ? (
                   <NavItem>
                     <button
                       className="nav-link"
@@ -267,13 +268,17 @@ const Header = ({ is1d = false, src = '' }: HeaderProps): JSX.Element => {
       ) : (
         <Navbar className="navbar-expand-md">
           <div className="container-fluid">
-            <Logo src={`${src}/img/illustrations/logo.png`} />
-            <a
-              href={currentApp ? currentApp.address : '/timeline/timeline'}
-              className="navbar-title text-truncate d-md-none"
-            >
-              {title}
-            </a>
+            {!isCampusNumerique && (
+              <>
+                <Logo src={`${src}/img/illustrations/logo.png`} />
+                <a
+                  href={currentApp ? currentApp.address : '/timeline/timeline'}
+                  className="navbar-title text-truncate d-md-none"
+                >
+                  {title}
+                </a>
+              </>
+            )}
             <ul className="navbar-nav">
               <NavItem>
                 <NavLink link="/timeline/timeline" translate={t('navbar.home')}>
@@ -357,7 +362,7 @@ const Header = ({ is1d = false, src = '' }: HeaderProps): JSX.Element => {
                   </a>
                 </NavItem>
               )}
-              {currentLanguage === 'fr' && hasOldHelpEnableWorkflow ? (
+              {currentLanguage === 'fr' && helpEnabled ? (
                 <NavItem>
                   <button
                     className="nav-link btn btn-naked"
