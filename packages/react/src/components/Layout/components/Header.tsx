@@ -280,87 +280,94 @@ const Header = ({ is1d = false, src = '' }: HeaderProps): JSX.Element => {
               </>
             )}
             <ul className="navbar-nav">
-              <NavItem>
-                <NavLink link="/timeline/timeline" translate={t('navbar.home')}>
-                  <IconHome color="#fff" />
-                </NavLink>
-              </NavItem>
-              <NavItem
-                className="position-relative"
-                ref={appsRef}
-                id={popoverAppsId}
-                aria-haspopup="true"
-                aria-expanded={isAppsHovered}
-              >
-                <NavLink
-                  link="/welcome"
-                  translate={t('navbar.applications')}
-                  data-testid="header-my-apps-button"
-                >
-                  <IconMyApps color="#fff" />
-                </NavLink>
-                <Popover
-                  className="top-100 widget"
-                  id={popoverAppsId}
-                  isVisible={isAppsHovered}
-                >
-                  <PopoverBody>
-                    <WidgetAppsBody bookmarkedApps={bookmarkedApps} />
-                  </PopoverBody>
-                  <PopoverFooter className="widget-footer border-top border-ghost">
-                    <WidgetAppsFooter />
-                  </PopoverFooter>
-                </Popover>
-              </NavItem>
-              {conversationWorflow && (
-                <NavItem>
-                  <NavLink
+              {!isCampusNumerique && (
+                <>
+                  <NavItem>
+                    <NavLink
+                      link="/timeline/timeline"
+                      translate={t('navbar.home')}
+                    >
+                      <IconHome color="#fff" />
+                    </NavLink>
+                  </NavItem>
+                  <NavItem
                     className="position-relative"
-                    link="/conversation/conversation"
-                    translate={t('conversation')}
+                    ref={appsRef}
+                    id={popoverAppsId}
+                    aria-haspopup="true"
+                    aria-expanded={isAppsHovered}
                   >
-                    <IconNeoMessaging color="#fff" />
-                    {hasMessages && (
-                      <Badge
-                        variant={{ type: 'notification', level: 'warning' }}
-                        className="position-absolute"
+                    <NavLink
+                      link="/welcome"
+                      translate={t('navbar.applications')}
+                      data-testid="header-my-apps-button"
+                    >
+                      <IconMyApps color="#fff" />
+                    </NavLink>
+                    <Popover
+                      className="top-100 widget"
+                      id={popoverAppsId}
+                      isVisible={isAppsHovered}
+                    >
+                      <PopoverBody>
+                        <WidgetAppsBody bookmarkedApps={bookmarkedApps} />
+                      </PopoverBody>
+                      <PopoverFooter className="widget-footer border-top border-ghost">
+                        <WidgetAppsFooter />
+                      </PopoverFooter>
+                    </Popover>
+                  </NavItem>
+                  {conversationWorflow && (
+                    <NavItem>
+                      <NavLink
+                        className="position-relative"
+                        link="/conversation/conversation"
+                        translate={t('conversation')}
                       >
-                        {messages}
-                      </Badge>
-                    )}
-                  </NavLink>
-                </NavItem>
-              )}
-              {zimbraWorkflow && (
-                <NavItem>
-                  <NavLink
-                    className="position-relative"
-                    link={msgLink}
-                    translate={t('conversation')}
-                  >
-                    <IconNeoMessaging color="#fff" />
-                    {hasMessages && (
-                      <Badge
-                        variant={{ type: 'notification', level: 'warning' }}
-                        className="position-absolute"
+                        <IconNeoMessaging color="#fff" />
+                        {hasMessages && (
+                          <Badge
+                            variant={{ type: 'notification', level: 'warning' }}
+                            className="position-absolute"
+                          >
+                            {messages}
+                          </Badge>
+                        )}
+                      </NavLink>
+                    </NavItem>
+                  )}
+                  {zimbraWorkflow && (
+                    <NavItem>
+                      <NavLink
+                        className="position-relative"
+                        link={msgLink}
+                        translate={t('conversation')}
                       >
-                        {messages}
-                      </Badge>
-                    )}
-                  </NavLink>
-                </NavItem>
-              )}
-              {hasCarbonioPreauthWorkflow && (
-                <NavItem>
-                  <a
-                    className="nav-link position-relative"
-                    href="/auth/carbonio/preauth"
-                    target="_blank"
-                  >
-                    <IconNeoMessaging color="#fff" />
-                    <VisuallyHidden>{t('conversation')}</VisuallyHidden>
-                  </a>
-                </NavItem>
+                        <IconNeoMessaging color="#fff" />
+                        {hasMessages && (
+                          <Badge
+                            variant={{ type: 'notification', level: 'warning' }}
+                            className="position-absolute"
+                          >
+                            {messages}
+                          </Badge>
+                        )}
+                      </NavLink>
+                    </NavItem>
+                  )}
+                  {hasCarbonioPreauthWorkflow && (
+                    <NavItem>
+                      <a
+                        className="nav-link position-relative"
+                        href="/auth/carbonio/preauth"
+                        target="_blank"
+                      >
+                        <IconNeoMessaging color="#fff" />
+                        <VisuallyHidden>{t('conversation')}</VisuallyHidden>
+                      </a>
+                    </NavItem>
+                  )}
+                </>
               )}
               {currentLanguage === 'fr' && helpEnabled ? (
                 <NavItem>
@@ -383,85 +390,87 @@ const Header = ({ is1d = false, src = '' }: HeaderProps): JSX.Element => {
                   />
                 </NavItem>
               ) : null}
-              <NavItem>
-                <div className="dropdown">
-                  <button
-                    className="nav-link btn btn-naked d-md-none"
-                    type="button"
-                    aria-controls="dropdown-navbar"
-                    aria-expanded={!isCollapsed}
-                    aria-label={t('navbar.open.menu')}
-                    onClick={toggleCollapsedNav}
-                  >
-                    <IconRafterDown
-                      className="icon rafter-down"
-                      width="20"
-                      height="20"
-                      color="#fff"
-                    />
-                  </button>
-                  <ul
-                    className={`dropdown-menu dropdown-menu-end ${
-                      !isCollapsed ? 'show' : ''
-                    }`}
-                    id="dropdown-navbar"
-                  >
-                    {communitiesWorkflow && (
+              {!isCampusNumerique && (
+                <NavItem>
+                  <div className="dropdown">
+                    <button
+                      className="nav-link btn btn-naked d-md-none"
+                      type="button"
+                      aria-controls="dropdown-navbar"
+                      aria-expanded={!isCollapsed}
+                      aria-label={t('navbar.open.menu')}
+                      onClick={toggleCollapsedNav}
+                    >
+                      <IconRafterDown
+                        className="icon rafter-down"
+                        width="20"
+                        height="20"
+                        color="#fff"
+                      />
+                    </button>
+                    <ul
+                      className={`dropdown-menu dropdown-menu-end ${
+                        !isCollapsed ? 'show' : ''
+                      }`}
+                      id="dropdown-navbar"
+                    >
+                      {communitiesWorkflow && (
+                        <NavItem>
+                          <a
+                            href="/communities"
+                            className="nav-link dropdown-item"
+                            data-testid="header-community-button"
+                          >
+                            <IconCommunities className="icon communities" />
+                            <span className="nav-text">
+                              {t('navbar.community')}
+                            </span>
+                          </a>
+                        </NavItem>
+                      )}
+                      {searchWorkflow ? <SearchEngine /> : null}
                       <NavItem>
                         <a
-                          href="/communities"
+                          href="/userbook/mon-compte"
                           className="nav-link dropdown-item"
-                          data-testid="header-community-button"
+                          data-testid="header-user-profile-button"
                         >
-                          <IconCommunities className="icon communities" />
+                          <Avatar
+                            alt={userName}
+                            size="sm"
+                            src={userAvatar}
+                            variant="circle"
+                            className="bg-white"
+                            width="32"
+                            height="32"
+                          />
                           <span className="nav-text">
-                            {t('navbar.community')}
+                            {t('navbar.myaccount')}
                           </span>
                         </a>
                       </NavItem>
-                    )}
-                    {searchWorkflow ? <SearchEngine /> : null}
-                    <NavItem>
-                      <a
-                        href="/userbook/mon-compte"
-                        className="nav-link dropdown-item"
-                        data-testid="header-user-profile-button"
-                      >
-                        <Avatar
-                          alt={userName}
-                          size="sm"
-                          src={userAvatar}
-                          variant="circle"
-                          className="bg-white"
-                          width="32"
-                          height="32"
-                        />
-                        <span className="nav-text">
-                          {t('navbar.myaccount')}
-                        </span>
-                      </a>
-                    </NavItem>
-                    <NavItem>
-                      <hr className="dropdown-divider" />
-                    </NavItem>
-                    <NavItem>
-                      <a
-                        href={
-                          '/auth/logout?callback=' +
-                          (theme?.logoutCallback ?? '')
-                        }
-                        className="nav-link dropdown-item"
-                        data-testid="header-logout-button"
-                      >
-                        <IconDisconnect className="icon logout" />
-                        <span id="logout-label" className="nav-text">
-                          {t('navbar.disconnect')}
-                        </span>
-                      </a>
-                    </NavItem>
-                  </ul>
-                </div>
-              </NavItem>
+                      <NavItem>
+                        <hr className="dropdown-divider" />
+                      </NavItem>
+                      <NavItem>
+                        <a
+                          href={
+                            '/auth/logout?callback=' +
+                            (theme?.logoutCallback ?? '')
+                          }
+                          className="nav-link dropdown-item"
+                          data-testid="header-logout-button"
+                        >
+                          <IconDisconnect className="icon logout" />
+                          <span id="logout-label" className="nav-text">
+                            {t('navbar.disconnect')}
+                          </span>
+                        </a>
+                      </NavItem>
+                    </ul>
+                  </div>
+                </NavItem>
+              )}
             </ul>
           </div>
         </Navbar>
